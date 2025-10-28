@@ -1,0 +1,77 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page-faq",
+      "blocks": {
+        "cat-returns": {
+          "type": "category",
+          "settings": {
+            "heading": "Orders & Returns"
+          }
+        },
+        "q1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What’s your return policy?",
+            "answer": "<p>You can return unworn items within 30 days for a refund. Final-sale items are not eligible.</p>",
+            "category": "Orders & Returns"
+          }
+        },
+        "q2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I start a return?",
+            "answer": "<p>Email support@oakdrivebrand.com with your order number and we will get back to you shortly to assist.</p>",
+            "category": "Orders & Returns"
+          }
+        },
+        "cat-shipping": {
+          "type": "category",
+          "settings": {
+            "heading": "Shipping"
+          }
+        },
+        "q3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes! Rates and transit times are shown at checkout based on your location.</p>",
+            "category": "Shipping"
+          }
+        },
+        "q4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>Orders usually ship within 1–2 business days. You’ll receive tracking by email.</p>",
+            "category": "Shipping"
+          }
+        }
+      },
+      "block_order": [
+        "cat-returns",
+        "q1",
+        "q2",
+        "cat-shipping",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "title": "Frequently Asked Questions",
+        "two_columns": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

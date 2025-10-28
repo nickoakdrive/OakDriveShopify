@@ -1,0 +1,95 @@
+<section class="page-width page-faq">
+  {% if section.settings.title != blank %}
+    <h1 class="title h1">{{ section.settings.title }}</h1>
+  {% endif %}
+
+  {% assign column_class = section.settings.two_columns | default: false | ternary: 'faq-grid--2', 'faq-grid--1' %}
+
+  <div class="faq-grid {{ column_class }}">
+    {% assign current_category = '' %}
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'category' %}
+          {% if current_category != '' %}
+            </div>
+          {% endif %}
+          {% assign current_category = block.settings.heading %}
+          <div class="faq-category" {{ block.shopify_attributes }}>
+            <h2 class="h3 faq-category__title">{{ current_category }}</h2>
+
+        {% when 'faq_item' %}
+          {% assign cat = block.settings.category | default: current_category %}
+          <details class="faq-item" data-category="{{ cat | escape }}" {{ block.shopify_attributes }}>
+            <summary class="faq-item__q">
+              <span class="faq-item__q-text">{{ block.settings.question }}</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__a rte">{{ block.settings.answer }}</div>
+          </details>
+      {% endcase %}
+
+      {% if forloop.last %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .page-faq { margin: 2rem auto; }
+  .faq-grid { display: grid; gap: 1rem 2rem; }
+  .faq-grid--1 { grid-template-columns: 1fr; }
+  .faq-grid--2 { grid-template-columns: 1fr 1fr; }
+  .faq-category { display: contents; }
+  .faq-category__title { grid-column: 1 / -1; margin: 1rem 0 .5rem; }
+  .faq-item { border-bottom: 1px solid rgba(0,0,0,.08); padding: 0.75rem 0; }
+  .faq-item__q { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-item__q::-webkit-details-marker { display: none; }
+  .faq-item__q-text { font-weight: 600; }
+  .faq-item[open] .faq-item__icon { transform: rotate(45deg); }
+  .faq-item__icon { transition: transform .2s ease; }
+  .faq-item__a { margin-top: .5rem; }
+</style>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Page title", "default": "Frequently Asked Questions" },
+    { "type": "checkbox", "id": "two_columns", "label": "Two columns on desktop", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category heading",
+      "limit": 20,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "General" }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Your question here" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Your answer here.</p>" },
+        { "type": "text", "id": "category", "label": "Category (optional)", "info": "If left blank, this FAQ item will be grouped under the most recent Category heading block." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "category", "settings": { "heading": "Orders & Returns" } },
+        { "type": "faq_item" },
+        { "type": "faq_item" },
+        { "type": "category", "settings": { "heading": "Shipping" } },
+        { "type": "faq_item" },
+        { "type": "faq_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

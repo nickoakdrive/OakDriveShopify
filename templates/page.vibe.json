@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page-vibe",
+      "blocks": {
+        "A": {
+          "type": "A",
+          "settings": {
+            "image": "shopify://shop_images/Cigar_but_Color.jpg",
+            "alt": ""
+          }
+        },
+        "B": {
+          "type": "B",
+          "settings": {
+            "image": "shopify://shop_images/Sheep_Image.jpg",
+            "alt": ""
+          }
+        },
+        "C": {
+          "type": "C",
+          "settings": {
+            "image": "shopify://shop_images/Sweatshirt.jpg",
+            "alt": ""
+          }
+        },
+        "D": {
+          "type": "D",
+          "settings": {
+            "image": "shopify://shop_images/Guy_walking_dog.jpg",
+            "alt": ""
+          }
+        },
+        "E": {
+          "type": "E",
+          "settings": {
+            "image": "shopify://shop_images/Vibey_Boat.jpg",
+            "alt": ""
+          }
+        },
+        "Z": {
+          "type": "Z",
+          "settings": {
+            "image": "shopify://shop_images/Coffee_Newspaper.jpg",
+            "alt": ""
+          }
+        },
+        "G": {
+          "type": "G",
+          "settings": {
+            "image": "shopify://shop_images/Range_Rover_in_woods.jpg",
+            "alt": ""
+          }
+        },
+        "H": {
+          "type": "H",
+          "settings": {
+            "image": "shopify://shop_images/Guy_with_Leopard.jpg",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "Z",
+        "G",
+        "H"
+      ],
+      "settings": {
+        "gap": 16,
+        "radius": 12
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

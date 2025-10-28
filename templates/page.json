@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_text_tmq7iN": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_tbHqLR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Wear better. Live Cleaner",
+            "heading_size": "h1"
+          }
+        },
+        "text_qtfg9m": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every day, most of us are wearing plastic. Polyester, nylon, acrylic — synthetic textiles now make up nearly <strong>70% of all global clothing</strong>. They’re cheap to produce, but costly for our health and the planet. These fabrics shed microplastics into our oceans, persist for centuries in landfills, and are often treated with toxic chemicals that sit directly against our skin.</p><p>We believe clothing should do better. Better for you, and better for the world. Oak Drive is built on a simple idea: <strong>timeless essentials, designed with intention, free from toxins, and made to last.</strong></p>",
+            "text_style": "body"
+          }
+        },
+        "button_yqcxwT": {
+          "type": "button",
+          "settings": {
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_tbHqLR",
+        "text_qtfg9m",
+        "button_yqcxwT"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/zoran-borojevic-HljYGSVZygM-unsplash.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_tmq7iN"
+  ]
+}

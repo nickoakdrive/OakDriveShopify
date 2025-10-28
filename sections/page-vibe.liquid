@@ -1,0 +1,120 @@
+<section class="vibe-collage" style="--gap: {{ section.settings.gap }}px; --radius: {{ section.settings.radius }}px;">
+  <div class="vibe-collage-grid">
+    {% for block in section.blocks %}
+      {% assign img = block.settings.image %}
+      <div class="tile tile-{{ block.type }}" {{ block.shopify_attributes }}>
+        {% if img %}
+          {{ img | image_url: width: 2200 | image_tag: loading: "lazy", class: "vibe-img", alt: block.settings.alt | default: "Vibe image" }}
+        {% else %}
+          <div class="vibe-ph">{{ 'image' | placeholder_svg_tag }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <style>
+    .vibe-collage{padding:20px}
+    .vibe-collage-grid{
+      display:grid;
+      grid-template-columns: repeat(12, minmax(0,1fr));
+      gap: var(--gap);
+      align-items:start; /* prevent tall tiles from stretching the whole row */
+    }
+
+    .tile{
+      position:relative;
+      overflow:hidden;                 /* clip zoom to rounded corners */
+      border-radius:var(--radius);
+    }
+    .tile > *{ position:absolute; inset:0 }
+
+    .vibe-img{
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition: transform .35s ease, filter .35s ease;
+      will-change: transform;
+    }
+    .vibe-ph svg{
+      width:100%; height:100%; display:block; background:rgba(0,0,0,.04);
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    /* Hover/focus zoom (desktop/hover-capable only) */
+    @media (hover:hover) and (pointer:fine){
+      .tile:hover .vibe-img,
+      .tile:focus-within .vibe-img{
+        transform: scale(1.04);
+        filter: brightness(0.96) contrast(1.05);
+      }
+      .tile:hover .vibe-ph svg,
+      .tile:focus-within .vibe-ph svg{
+        transform: scale(1.04);
+        filter: brightness(0.96) contrast(1.05);
+      }
+    }
+
+    /* Respect users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .vibe-img, .vibe-ph svg{ transition: filter .2s ease }
+      .tile:hover .vibe-img, .tile:focus-within .vibe-img{ transform:none }
+      .tile:hover .vibe-ph svg, .tile:focus-within .vibe-ph svg{ transform:none }
+    }
+
+    /* ---------- Desktop (>=900px) ---------- */
+    @media (min-width:900px){
+      /* Top row: three squares */
+      .tile-A{ grid-column: 1 / span 3; grid-row: 1; aspect-ratio: 1 / 1.1; }
+      .tile-B{ grid-column: 4 / span 3; grid-row: 1; aspect-ratio: 1 / 1.1; }
+      .tile-C{ grid-column: 7 / span 3; grid-row: 1; aspect-ratio: 1 / 1.1; }
+
+      /* Tall card: start row 1, span 2 rows */
+      .tile-D{ grid-column:10 / span 3; grid-row: 1 / span 2; aspect-ratio: 2 / 5; }
+
+      /* Second band */
+      .tile-E{ grid-column: 1 / span 5; grid-row: 2 / span 2; aspect-ratio: 4 / 5; }
+      .tile-Z{ grid-column: 6 / span 4; grid-row: 2; aspect-ratio: 1 / 1; }
+
+      /* Bottom band */
+      .tile-G{ grid-column: 6 / span 4; grid-row: 3; aspect-ratio: 4 / 2.1; }
+      .tile-H{ grid-column:10 / span 3; grid-row: 3; aspect-ratio: 3 / 2.1; }
+    }
+
+    /* ---------- Mobile (<900px) ---------- */
+    @media (max-width:899px){
+      .vibe-collage-grid{ grid-template-columns: repeat(6, minmax(0,1fr)); }
+      .tile-A{ grid-column:1 / span 3; aspect-ratio:1/1 }
+      .tile-B{ grid-column:4 / span 3; aspect-ratio:1/1 }
+      .tile-C{ grid-column:1 / span 6; aspect-ratio:3/2 }
+      .tile-D{ grid-column:1 / span 6; aspect-ratio:2/3 }
+      .tile-E{ grid-column:1 / span 6; aspect-ratio:4/5 }
+      .tile-Z{ grid-column:1 / span 3; aspect-ratio:1/1 }
+      .tile-G{ grid-column:1 / span 3; aspect-ratio:3/2 }
+      .tile-H{ grid-column:4 / span 3; aspect-ratio:3/2 }
+    }
+  </style>
+
+  {% schema %}
+  {
+    "name": "Vibe Fixed Layout",
+    "settings": [
+      { "type": "range", "id": "gap", "min": 6, "max": 32, "step": 1, "label": "Gap (px)", "default": 16 },
+      { "type": "range", "id": "radius", "min": 0, "max": 24, "step": 1, "label": "Corner radius (px)", "default": 12 }
+    ],
+    "blocks": [
+      { "type": "A", "name": "A (square)",        "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] },
+      { "type": "B", "name": "B (square)",        "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] },
+      { "type": "C", "name": "C (square)",        "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] },
+      { "type": "D", "name": "D (tall)",          "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] },
+      { "type": "E", "name": "E (large tall)",    "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] },
+      { "type": "Z", "name": "Z (square)",        "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] },
+      { "type": "G", "name": "G (horizontal)",    "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] },
+      { "type": "H", "name": "H (horizontal)",    "settings": [ { "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "alt", "label": "Alt" } ] }
+    ],
+    "max_blocks": 8,
+    "presets": [
+      { "name": "Vibe • Fixed Layout (8+Z) with Hover", "blocks": [
+        { "type":"A" }, { "type":"B" }, { "type":"C" }, { "type":"D" }, { "type":"E" }, { "type":"Z" }, { "type":"G" }, { "type":"H" }
+      ] }
+    ]
+  }
+  {% endschema %}
+</section>

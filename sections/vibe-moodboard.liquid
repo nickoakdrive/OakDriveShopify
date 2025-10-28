@@ -1,0 +1,69 @@
+<section class="vibe-moodboard" style="--gap: {{ section.settings.gap }}px;">
+  {% if section.blocks.size == 0 %}
+    <p style="opacity:.7;text-align:center;">Add images to this section in the Theme Editor.</p>
+  {% endif %}
+
+  {% if section.settings.layout == 'masonry' %}
+    <div class="vibe-masonry"
+         style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }};">
+      {% for block in section.blocks %}
+        {% if block.type == 'image' and block.settings.image != blank %}
+          <div class="vibe-masonry-item" {{ block.shopify_attributes }}>
+            {{ block.settings.image | image_url: width: 1200 | image_tag:
+               loading: "lazy",
+               alt: "Vibe image",
+               class: "vibe-img"
+            }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vibe-grid"
+         style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }};">
+      {% for block in section.blocks %}
+        {% if block.type == 'image' and block.settings.image != blank %}
+          <div class="vibe-grid-item" {{ block.shopify_attributes }}>
+            {{ block.settings.image | image_url: width: 1200 | image_tag:
+               loading: "lazy",
+               alt: "Vibe image",
+               class: "vibe-img"
+            }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+<style>
+  .vibe-moodboard{padding:20px}
+
+  /* Masonry via CSS columns (no JS) */
+  .vibe-masonry{column-gap:var(--gap); columns: var(--cols-mobile); }
+  @media(min-width: 900px){ .vibe-masonry{ columns: var(--cols-desktop); } }
+  .vibe-masonry-item{break-inside:avoid; margin-bottom:var(--gap);}
+  .vibe-img{width:100%;height:auto;border-radius:12px;display:block}
+
+  /* Uniform grid option */
+  .vibe-grid{display:grid;gap:var(--gap);grid-template-columns:repeat(var(--cols-mobile),1fr)}
+  @media(min-width: 900px){ .vibe-grid{grid-template-columns:repeat(var(--cols-desktop),1fr)} }
+</style>
+
+{% schema %}
+{
+  "name": "Vibe • Moodboard",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "masonry",
+      "options": [{"value":"masonry","label":"Masonry (staggered heights)"},{"value":"grid","label":"Uniform grid"}] },
+    { "type": "range", "id": "columns_desktop", "min": 2, "max": 6, "step": 1, "label": "Desktop columns", "default": 4 },
+    { "type": "range", "id": "columns_mobile", "min": 1, "max": 3, "step": 1, "label": "Mobile columns", "default": 2 },
+    { "type": "range", "id": "gap", "min": 8, "max": 32, "step": 1, "label": "Gap (px)", "default": 16 }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] }
+  ],
+  "max_blocks": 50,
+  "presets": [{ "name": "Vibe • Moodboard" }]
+}
+{% endschema %}
